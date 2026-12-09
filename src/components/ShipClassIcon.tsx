@@ -1,0 +1,3 @@
+import type { ShipClass } from '@shared/types';
+const paths: Record<ShipClass, string> = { Battleship: 'M4 12 12 3 20 12 12 21Z M3 12H21', Cruiser: 'M4 12 12 3 20 12 12 21Z M5 9H19 M5 15H19', Destroyer: 'M12 3 21 21 12 17 3 21Z', AirCarrier: 'M8 3H16L19 20H5Z M12 5V18 M16 8H21V13H17', Submarine: 'M3 14Q5 10 9 10H18L22 14 18 18H9Q5 18 3 14Z M10 10V6H15V10 M2 11V17' };
+export function ShipClassIcon({ type, size = 24, className = '' }: { type: ShipClass; size?: number; className?: string }) { return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" className={className}><path d={paths[type]} /></svg>; }
