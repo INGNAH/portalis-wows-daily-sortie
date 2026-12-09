@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { existsSync, readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
-import type { Region, ApiConfigResponse } from '../shared/types';
+import type { Region, ApiConfigResponse } from '../shared/types.js';
 
 export const REGION_CONFIG = {
   asia: { auth: 'https://api.worldoftanks.asia', api: 'https://api.worldofwarships.asia' },

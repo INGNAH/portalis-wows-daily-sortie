@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import { getRuntimeConfig, isCloudRuntime, isRegion, saveLocalAppId } from '../config';
+import { getRuntimeConfig, isCloudRuntime, isRegion, saveLocalAppId } from '../config.js';
 import {
   buildLoginRedirectUrl,
   cookieOptions,
@@ -10,8 +10,8 @@ import {
   SESSION_COOKIE,
   setSessionCookie,
   type Session,
-} from '../services/wgAuth';
-import { fetchUserPort } from '../services/portService';
+} from '../services/wgAuth.js';
+import { fetchUserPort } from '../services/portService.js';
 
 export const apiRouter = Router();
 

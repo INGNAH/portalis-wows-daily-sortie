@@ -1,5 +1,5 @@
-import { createApp } from './app';
-import { getRuntimeConfig } from './config';
+import { createApp } from './app.js';
+import { getRuntimeConfig } from './config.js';
 
 export const app = createApp();
 const config = getRuntimeConfig();

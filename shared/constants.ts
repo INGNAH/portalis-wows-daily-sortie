@@ -6,7 +6,7 @@ import type {
   ShipCategory,
   ShipClass,
   ShipNation,
-} from './types';
+} from './types.js';
 
 export const REGIONS: Array<{ id: Region; label: string; shortLabel: string; domain: string }> = [
   { id: 'asia', label: '亚服 ASIA', shortLabel: 'ASIA', domain: 'api.worldofwarships.asia' },

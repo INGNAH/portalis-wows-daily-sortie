@@ -1,5 +1,5 @@
-import type { Region } from '../../shared/types';
-import { REGION_CONFIG } from '../config';
+import type { Region } from '../../shared/types.js';
+import { REGION_CONFIG } from '../config.js';
 export interface WgResponse<T> { status: string; data: T; meta?: { page_total?: number }; error?: { message?: string; code?: number }; }
 export async function wgRequest<T>(region: Region, applicationId: string, path: string, params: Record<string,string> = {}, auth=false): Promise<WgResponse<T>> {
  const body=new URLSearchParams({application_id:applicationId,...params});

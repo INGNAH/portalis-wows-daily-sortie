@@ -9,7 +9,7 @@ vi.mock('../server/config', async () => {
 import { encodeSession, decodeSession, publicSession, buildLoginRedirectUrl, type Session } from '../server/services/wgAuth';
 import { isAllowedImageUrl } from '../server/routes/api';
 import { resolveRequestOrigin } from '../server/config';
-import { normalizeApiUrl } from '../api/[...path]';
+import { restoreOriginalApiUrl } from '../api/index';
 
 describe('proxy security boundaries', () => {
   afterEach(() => {
@@ -54,11 +54,14 @@ describe('proxy security boundaries', () => {
     }
   });
 
-  it('normalizes Vercel serverless API paths safely', () => {
-    expect(normalizeApiUrl('/api/port')).toBe('/api/port');
-    expect(normalizeApiUrl('/port?foo=1')).toBe('/api/port?foo=1');
-    expect(normalizeApiUrl('auth/callback?status=ok')).toBe('/api/auth/callback?status=ok');
-    expect(normalizeApiUrl(undefined)).toBe('/api');
+  it('restores Vercel rewritten API paths and query params safely', () => {
+    expect(restoreOriginalApiUrl('/api/index?__path=config')).toBe('/api/config');
+    expect(restoreOriginalApiUrl('/api/index?__path=auth/callback&region=asia&status=ok')).toBe(
+      '/api/auth/callback?region=asia&status=ok',
+    );
+    expect(restoreOriginalApiUrl('/api/port')).toBe('/api/port');
+    expect(restoreOriginalApiUrl('/port?foo=1')).toBe('/api/port?foo=1');
+    expect(restoreOriginalApiUrl(undefined)).toBe('/api');
   });
 
   it('resolves HTTPS origin dynamically on Vercel and ignores malformed forwarded hosts', () => {

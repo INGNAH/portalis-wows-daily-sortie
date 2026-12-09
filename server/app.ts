@@ -2,7 +2,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
-import { apiRouter } from './routes/api';
+import { apiRouter } from './routes/api.js';
 
 export function createApp() {
   const app = express();

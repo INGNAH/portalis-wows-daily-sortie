@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { CookieOptions, Response } from 'express';
-import type { AuthSessionUser, Region } from '../../shared/types';
-import { getRuntimeConfig, isRegion, REGION_CONFIG } from '../config';
-import { wgRequest } from './wgClient';
+import type { AuthSessionUser, Region } from '../../shared/types.js';
+import { getRuntimeConfig, isRegion, REGION_CONFIG } from '../config.js';
+import { wgRequest } from './wgClient.js';
 
 export const SESSION_COOKIE = 'portalis_wg_session';
 export interface Session extends AuthSessionUser {

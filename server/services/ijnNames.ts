@@ -1,10 +1,4 @@
-import { readFileSync } from 'node:fs';
-
-// Official Asia Singapore Simplified Chinese (zh_sg) vehicle name map extracted from global.mo,
-// keyed by WG internal vehicle code (e.g. PJSB018 -> 大和, PRSB720 -> 故土, PGSB908 -> 瓦恩辛).
-const ZH_SG_SHIP_NAMES: Record<string, string> = JSON.parse(
-  readFileSync(new URL('../data/zhSgShipNames.json', import.meta.url), 'utf8'),
-) as Record<string, string>;
+import { ZH_SG_SHIP_NAMES } from '../data/zhSgShipNames.js';
 
 export function extractShipCodeFromImages(images?: {
   small?: string;

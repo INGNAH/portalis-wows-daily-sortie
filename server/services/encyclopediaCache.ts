@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import type { Region, ShipClass, ShipImages } from '../../shared/types';
-import { isCloudRuntime } from '../config';
-import { extractShipCodeFromImages, resolveUncensoredShipName } from './ijnNames';
-import { wgRequest } from './wgClient';
+import type { Region, ShipClass, ShipImages } from '../../shared/types.js';
+import { isCloudRuntime } from '../config.js';
+import { extractShipCodeFromImages, resolveUncensoredShipName } from './ijnNames.js';
+import { wgRequest } from './wgClient.js';
 
 export interface EncyclopediaShip {
   ship_id: number;

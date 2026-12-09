@@ -1,4 +1,5 @@
-{
+// Official Asia Singapore Simplified Chinese (zh_sg) ship names keyed by WG internal vehicle code.
+export const ZH_SG_SHIP_NAMES: Record<string, string> = {
   "PASA002": "博格（旧）",
   "PASA004": "兰利（旧）",
   "PASA006": "独立（旧）",
@@ -1275,4 +1276,4 @@
   "PZSD728": "大同",
   "PZSD910": "旅顺B",
   "PZSS716": "新中国14"
-}
+};

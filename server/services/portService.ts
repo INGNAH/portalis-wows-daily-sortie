@@ -1,6 +1,6 @@
-import type { ApiPortResponse, PortShip, Region } from '../../shared/types';
-import { getEncyclopediaMap, type EncyclopediaMap } from './encyclopediaCache';
-import { wgRequest } from './wgClient';
+import type { ApiPortResponse, PortShip, Region } from '../../shared/types.js';
+import { getEncyclopediaMap, type EncyclopediaMap } from './encyclopediaCache.js';
+import { wgRequest } from './wgClient.js';
 export interface ShipStats {ship_id:number;in_garage?:boolean;battles?:number;last_battle_time?:number;pvp?:{battles?:number;wins?:number;damage_dealt?:number};}
 export function mergePortData(portShipIds: number[] | null | undefined, statsList: ShipStats[], encyclopediaMap: EncyclopediaMap, nowSec:number):{ships:PortShip[];unmatchedShipIdsCount:number} {
  const stats=new Map(statsList.map(s=>[s.ship_id,s])), ids=[...new Set(portShipIds??statsList.filter(s=>s.in_garage!==false).map(s=>s.ship_id))];
