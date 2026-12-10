@@ -42,9 +42,9 @@ async function fetchPaginated<T extends Record<string, unknown>>(
   const first = await page(1);
   const merged = { ...first.data } as T;
   const total = first.meta?.page_total ?? 1;
-  for (let start = 2; start <= total; start += 4) {
+  for (let start = 2; start <= total; start += 6) {
     const results = await Promise.all(
-      Array.from({ length: Math.min(4, total - start + 1) }, (_, i) => page(start + i)),
+      Array.from({ length: Math.min(6, total - start + 1) }, (_, i) => page(start + i)),
     );
     for (const result of results) Object.assign(merged, result.data);
   }
@@ -53,7 +53,7 @@ async function fetchPaginated<T extends Record<string, unknown>>(
 
 async function load(region: Region, appId: string): Promise<EncyclopediaMap> {
   const cacheDir = getCacheDir();
-  const file = join(cacheDir, `encyclopedia-${region}-zh-sg-v3.json`);
+  const file = join(cacheDir, `encyclopedia-${region}-zh-sg-v4.json`);
   let cached = memory.get(region);
   if (!cached) {
     try {
@@ -67,23 +67,15 @@ async function load(region: Region, appId: string): Promise<EncyclopediaMap> {
     return cached.ships;
   }
 
-  // Fetch Simplified Chinese encyclopedia + lightweight English original names for uncensoring & tooltips
-  const [ships, enNames] = await Promise.all([
-    fetchPaginated<EncyclopediaMap>(region, appId, {
-      language: 'zh-cn',
-      fields: 'ship_id,name,tier,type,nation,is_premium,is_special,images',
-    }),
-    fetchPaginated<Record<string, { name?: string }>>(region, appId, {
-      language: 'en',
-      fields: 'ship_id,name',
-    }).catch(() => ({}) as Record<string, { name?: string }>),
-  ]);
+  // Fetch Simplified Chinese encyclopedia (static ZH_SG_SHIP_NAMES resolves authentic Asia names with zero extra EN round-trips)
+  const ships = await fetchPaginated<EncyclopediaMap>(region, appId, {
+    language: 'zh-cn',
+    fields: 'ship_id,name,tier,type,nation,is_premium,is_special,images',
+  });
 
-  for (const [id, ship] of Object.entries(ships)) {
-    const original = enNames[id]?.name?.replace(/\u00a0/g, ' ').trim();
+  for (const ship of Object.values(ships)) {
     const shipCode = extractShipCodeFromImages(ship.images);
-    if (original) ship.originalName = original;
-    ship.name = resolveUncensoredShipName(ship.nation, ship.name, original, shipCode);
+    ship.name = resolveUncensoredShipName(ship.nation, ship.name, undefined, shipCode);
   }
 
   const fresh = { fetchedAt: Date.now(), ships };

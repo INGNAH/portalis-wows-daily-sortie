@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ApiConfigResponse, ApiPortResponse, AuthSessionUser } from '@shared/types';
 import { createDemoPortShips } from '@/data/demoPort';
 
-async function request<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch(path, { credentials: 'same-origin', signal: AbortSignal.timeout(15000), ...(body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
+async function request<T>(path: string, body?: unknown, timeoutMs = 45000): Promise<T> {
+  const response = await fetch(path, { credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs), ...(body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || '港口连接暂时不可用');
   return data as T;
@@ -21,7 +21,7 @@ export function usePortData() {
     const run = ++generation.current;
     setLoading(true); setError('');
     try { const data = await request<ApiPortResponse>('/api/port'); if (run === generation.current) { setPort(data); setMode('wargaming'); } return true; }
-    catch (e) { if (run === generation.current) setError(e instanceof Error ? e.message : '同步失败，可继续体验演示港口'); return false; }
+    catch (e) { if (run === generation.current) setError(e instanceof Error && e.name === 'TimeoutError' ? '港口同步超时，请点刷新再试一次' : e instanceof Error ? e.message : '同步失败，可继续体验演示港口'); return false; }
     finally { if (run === generation.current) setLoading(false); }
   }, []);
   useEffect(() => {

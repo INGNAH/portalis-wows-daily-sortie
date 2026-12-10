@@ -46,7 +46,7 @@ const IJN_BASE_NAME_MAP: Record<string, string> = {
   shikishima: '敷岛',
   shimakaze: '岛风',
   shinano: '信浓',
-  togasa: '藤笠',
+  togasa: '远笠',
   yamato: '大和',
   yari: '枪',
   yodo: '淀',

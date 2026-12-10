@@ -13,7 +13,7 @@ describe('mergePortData',()=>{
    expect(resolveJapaneseShipName('[芒]','[Shimakaze]')).toBe('[岛风]');
    expect(resolveJapaneseShipName('AL 鹗','AL Shinano')).toBe('AL 信浓');
    expect(resolveJapaneseShipName('鲼 (金)','Aki Golden')).toBe('安艺 (金)');
-   expect(resolveJapaneseShipName('鳝 (金)','Tōgasa Golden')).toBe('藤笠 (金)');
+   expect(resolveJapaneseShipName('鳝 (金)','Tōgasa Golden')).toBe('远笠 (金)');
    expect(resolveJapaneseShipName('狤 (黑)','Yoshino B')).toBe('吉野 (黑)');
    expect(resolveJapaneseShipName('獴（金）','Chikuma\u00a0II Golden')).toBe('筑摩 II (金)');
    expect(resolveJapaneseShipName('獴诛','Chikuma Shō-Gō')).toBe('筑摩 捷号');
@@ -37,5 +37,13 @@ describe('mergePortData',()=>{
    expect(resolveUncensoredShipName('usa','罗德岛 (黑)','Rhode Island B','PASB930')).toBe('罗德岛B');
    expect(resolveUncensoredShipName('japan','鲸','Yamato','PJSB018')).toBe('大和');
    expect(resolveUncensoredShipName('pan_asia','会海','Harbin','PZSC108')).toBe('哈尔滨');
+   expect(resolveUncensoredShipName('usa','黑龙·炽焰','New Jersey BF','PASB950')).toBe('新泽西·战铸');
+   expect(resolveUncensoredShipName('japan','鳝','Tōgasa','PJSB730')).toBe('远笠');
+   expect(resolveUncensoredShipName('japan','鳝 (金)','Tōgasa Golden','PJSB910')).toBe('金色远笠');
+   expect(resolveUncensoredShipName('uk','末王卢埃林','Tywysog Cymru','PBSB908')).toBe('不屈亲王');
+   expect(resolveUncensoredShipName('uk','北极星','Lodestar','PBSB918')).toBe('北辰');
+   expect(resolveUncensoredShipName('france','佛兰德 (黑)','Flandre B','PFSB918')).toBe('弗兰德尔B');
+   expect(resolveUncensoredShipName('japan','獴诛','Chikuma Shō-Gō','PJSC929')).toBe('筑摩·捷号');
+   expect(resolveUncensoredShipName('italy','卡尔维','Pietro Calvi','PISS110')).toBe('皮耶特罗·卡尔维');
  });
 });
